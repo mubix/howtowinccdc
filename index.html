@@ -17,6 +17,30 @@
     .reveal .small { font-size: 0.7em; }
     .reveal strong { color: #e7ad52; }
     .reveal section img { border: none; box-shadow: none; background: none; }
+    .reveal .history { margin: 1.6em auto; max-width: 26em; }
+    .reveal .milestones {
+      display: flex; margin-bottom: 0.8em; font-size: 0.8em;
+      background: linear-gradient(#586572, #586572) center / 75% 2px no-repeat;
+    }
+    .reveal .milestones a { flex: 1; color: #ddd; }
+    .reveal .milestones a:hover { color: var(--r-link-color); }
+    .reveal .milestones time { display: block; color: #e7ad52; font-weight: 600; }
+    .reveal .milestones time::after {
+      content: ""; display: block; width: 0.55em; height: 0.55em; margin: 0.35em auto;
+      background: currentColor; border-radius: 50%;
+    }
+    .reveal .history a:focus-visible { outline: 3px solid currentColor; outline-offset: 0.2em; }
+    @media (max-width: 40rem) and (orientation: portrait) {
+      .reveal .history { margin-block: 0.5em; font-size: 1.4em; }
+      .reveal .milestones {
+        display: block; width: 13em; margin: 0 auto 0.5em; font-size: 1em; text-align: left;
+        background-size: 4px 75%; background-position: calc(3em - 2px) center;
+      }
+      .reveal .milestones a { display: flex; align-items: center; min-height: 2.3em; }
+      .reveal .milestones time { position: relative; display: flex; align-items: center; width: 4.6em; }
+      .reveal .milestones time::after { position: absolute; left: 3em; transform: translateX(-50%); margin: 0; }
+      .reveal .history + .small { font-size: 1em; }
+    }
   </style>
 </head>
 <body>
@@ -26,8 +50,16 @@
 <!-- ======== TITLE ======== -->
 <section>
   <h1>How to Win CCDC</h1>
-  <p>Press 's' to show speaker notes...</p>
-  <p><a href="https://github.com/mubix/howtowinccdc/">Repo</a></p>
+  <nav class="history" aria-label="CCDC history">
+    <div class="milestones">
+      <a href="history.html#origins"><time>2004</time>Workshop</a>
+      <a href="history.html#first-ccdc"><time>2005</time>First CCDC</a>
+      <a href="history.html#first-nationals"><time>2006</time>First Nationals</a>
+      <a href="history.html#ncrf"><time>2027</time>New leadership</a>
+    </div>
+    <a href="history.html">Explore CCDC history →</a>
+  </nav>
+  <p class="small">Press 's' for speaker notes &nbsp;·&nbsp; <a href="https://github.com/mubix/howtowinccdc/">Repo</a></p>
   <aside class="notes">
     CCDC has both positive and negative effects on those competing on both the red and blue team (student defensive teams) sides. The positives are:
     quick priority based problem solving, access and on-the-job training with enterprise grade infrastructure and defensive technologies,

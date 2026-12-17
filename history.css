@@ -1,0 +1,196 @@
+:root {
+  color-scheme: dark;
+  --ground: #111a23;
+  --ink: #f3f7fa;
+  --body: #c6d3de;
+  --blue: #80ccff;
+  --gold: #f2bb66;
+  --line: #3e566a;
+  --gap: clamp(1.25rem, 4vw, 3.5rem);
+  --rail: clamp(5.75rem, 11vw, 9rem);
+  font: 1.2rem/1.52 "Source Sans Pro", Helvetica, sans-serif;
+  background: var(--ground);
+  color: var(--body);
+  scroll-padding-top: 6rem;
+}
+
+* { box-sizing: border-box; }
+body, figure, h1, h2, p { margin: 0; }
+.wrap { width: min(92%, 57rem); margin-inline: auto; }
+img { display: block; width: 100%; height: auto; }
+a { color: var(--blue); text-underline-offset: 0.17em; text-decoration-thickness: 1px; }
+a:hover { color: white; text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; }
+h1, h2 { color: var(--ink); font-weight: 600; line-height: 1.1; }
+
+header {
+  background: radial-gradient(ellipse at 80% 60%, #20394e, transparent 62%);
+  overflow: hidden;
+}
+.site, footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 0.5rem;
+  font-size: 0.95rem;
+}
+.site { border-bottom: 1px solid var(--line); }
+.site a, footer a { padding-block: 0.55rem; text-decoration: none; }
+.site a:first-child { color: var(--ink); font-weight: 600; }
+.site a:hover, footer a:hover { text-decoration: underline; }
+
+.intro {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: var(--gap);
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+h1 { font-size: clamp(3rem, 7.4vw, 4.85rem); letter-spacing: -0.045em; }
+.intro p { max-width: 38ch; font-size: clamp(1.08rem, 2vw, 1.3rem); margin: 0.9rem 0 1.5rem; }
+.papers { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.15rem; }
+.papers a { font-size: 0.95rem; font-weight: 600; padding-block: 0.65rem; }
+.papers a:first-child {
+  background: var(--blue);
+  color: var(--ground);
+  border-radius: 0.25rem;
+  text-decoration: none;
+  padding-inline: 0.9rem;
+}
+.papers a:first-child:hover { background: white; }
+.papers span { font-size: 0.7em; margin-left: 0.2em; }
+
+/* The original papers sit behind a print from the CIAS anniversary report. */
+.collection { position: relative; aspect-ratio: 1.38; width: 96%; margin: 2% auto; }
+.collection > img, .print {
+  position: absolute;
+  box-shadow: 0 0.5rem 1.2rem #060b1280;
+}
+.report { width: 46%; left: 2%; transform: rotate(-10deg); }
+.paper { width: 51%; right: 0; transform: rotate(7deg); }
+.print {
+  background: #faf9f4;
+  padding: 2%;
+  width: 84%;
+  bottom: 0;
+  left: 9%;
+  transform: rotate(-3deg);
+  color: #182937;
+  text-align: center;
+}
+figcaption { font-size: 0.84rem; line-height: 1.35; margin-top: 0.55rem; }
+.print figcaption { font-size: 0.8rem; margin-top: 2%; text-wrap: balance; }
+.print a { color: #115479; white-space: nowrap; }
+.print a:focus-visible { outline-color: #115479; }
+
+.eras {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #182735;
+  border-block: 1px solid var(--line);
+}
+.eras .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+.eras a {
+  position: relative;
+  padding: 0.6rem 0;
+  color: var(--ink);
+  font-size: 0.94rem;
+  line-height: 1.3;
+  text-decoration: none;
+  text-align: center;
+}
+.eras span {
+  display: block;
+  color: var(--blue);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.eras a + a::before {
+  content: "";
+  position: absolute;
+  inset: 25% auto 25% 0;
+  border-left: 1px solid var(--line);
+}
+.eras a:hover, .eras a:focus-visible { background: var(--line); }
+.eras a:focus-visible { outline-offset: -3px; }
+
+.timeline { list-style: none; padding: 0; margin: 3rem 0; }
+.timeline li {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--rail) 1fr min(15%, 8.5rem);
+  column-gap: var(--gap);
+  align-items: start;
+  --node: 1.1rem;
+}
+.timeline li:not(:last-child) { padding-bottom: 3.1rem; }
+.timeline li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: var(--rail);
+  top: var(--node);
+  height: 100%;
+  border-left: 2px solid var(--line);
+}
+.timeline li::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--rail) + 1px);
+  top: var(--node);
+  transform: translate(-50%, -50%);
+  width: 0.52rem;
+  height: 0.52rem;
+  background: var(--blue);
+  border: 0.26rem solid var(--ground);
+  border-radius: 50%;
+}
+.timeline li:target::after, .timeline li:last-child::after {
+  background: var(--gold);
+  box-shadow: 0 0 0 2px var(--gold);
+}
+time {
+  color: var(--gold);
+  font-size: clamp(1.8rem, 3.5vw, 2.25rem);
+  line-height: 1;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+h2 { font-size: clamp(1.36rem, 2.6vw, 1.74rem); letter-spacing: -0.02em; text-wrap: balance; }
+.timeline p { margin-top: 0.75rem; }
+.portrait, .packet { justify-self: center; width: min(100%, 7.5rem); text-align: center; }
+.portrait img { border-radius: 50%; }
+.packet { box-shadow: 0 0.5rem 1rem #0005; transform: rotate(3deg); }
+.packet:hover, .packet:focus-visible { transform: none; }
+.group { margin-top: 1.2rem; }
+.group img { border: 0.4rem solid var(--ink); }
+footer { border-top: 1px solid var(--line); }
+
+@media (max-width: 54rem) {
+  .timeline li { grid-template-columns: var(--rail) 1fr; }
+  .packet, .portrait { grid-column: 2; justify-self: start; margin-top: 1rem; }
+  .intro { grid-template-columns: 1.1fr 1fr; }
+}
+
+@media (max-width: 43rem) {
+  :root { font-size: 1.08rem; --rail: 0.4rem; }
+  .site { font-size: 0.86rem; gap: 0.4rem; }
+  .intro { display: block; }
+  .intro p { margin: 0.7rem 0 1rem; }
+  .papers { flex-direction: row; }
+  .collection { max-width: 22rem; margin-top: 2.4rem; }
+  .eras .wrap { width: 100%; }
+  .eras a { font-size: clamp(0.77rem, 3.5vw, 0.94rem); }
+  .timeline { margin-block: 2rem; }
+  .timeline li { --node: 0.9rem; }
+  .timeline li:not(:last-child) { padding-bottom: 2.25rem; }
+  .timeline li > div { grid-column: 2; }
+  time { grid-column: 2; margin-bottom: 0.5rem; }
+  footer { font-size: 0.9rem; }
+}
+
+@media (max-height: 30rem) {
+  .eras { position: static; }
+  :root { scroll-padding-top: 1rem; }
+}
