@@ -60,6 +60,7 @@ h1 { font-size: clamp(3rem, 7.4vw, 4.85rem); letter-spacing: -0.045em; }
 }
 .papers a:first-child:hover { background: white; }
 .papers span { font-size: 0.7em; margin-left: 0.2em; }
+.nationals-link { display: inline-block; margin-top: 0.55rem; padding-block: 0.5rem; font-weight: 600; }
 
 /* The original papers sit behind a print from the CIAS anniversary report. */
 .collection { position: relative; aspect-ratio: 1.38; width: 96%; margin: 2% auto; }
@@ -186,7 +187,7 @@ footer { border-top: 1px solid var(--line); }
   .timeline li { --node: 0.9rem; }
   .timeline li:not(:last-child) { padding-bottom: 2.25rem; }
   .timeline li > div { grid-column: 2; }
-  time { grid-column: 2; margin-bottom: 0.5rem; }
+  .timeline time { grid-column: 2; margin-bottom: 0.5rem; }
   footer { font-size: 0.9rem; }
 }
 

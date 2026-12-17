@@ -8,6 +8,8 @@ Live Link: [https://howtowinccdc.com/](https://howtowinccdc.com/)
 
 [Explore CCDC history](https://howtowinccdc.com/history.html) from the San Antonio workshop to the 2027 leadership handoff. Start with [Hoffman and Ragsdale’s 2004 workshop report](https://cspri.engineering.gwu.edu/sites/g/files/zaxdzs5851/files/Exploring%20a%20National%20Cyber%20Security%20Exercise%20for%20Colleges%20and%20Universities_Hoffman_2004.pdf) and [White and Williams’s 2005 paper on the first CCDC](documents/_WhitePapers/White-The-Collegiate-Cyber-Defense-Competition.pdf).
 
+[Nationals by year](https://howtowinccdc.com/nationals.html) lists every national champion and the teams they faced. Search by school, abbreviation, or year.
+
 Original Doc: [https://docs.google.com/presentation/d/1pPXLg3KqwSMLRCNRfows5QnVI2mLjSmll5vN2WHMFJg](https://docs.google.com/presentation/d/1pPXLg3KqwSMLRCNRfows5QnVI2mLjSmll5vN2WHMFJg)
 
 ## Contributing
@@ -21,6 +23,8 @@ The presentation at [howtowinccdc.com](https://howtowinccdc.com/) is a single `i
 ### Historical Documents
 
 The title slide links to the timeline in [`history.html`](history.html), styled by [`history.css`](history.css). When adding an event, link the source alongside the claim. For PDFs, append `#page=N` to open the relevant page.
+
+Each national final has a `<details>` entry in [`nationals.html`](nationals.html). Put the winner in the summary and list the other teams alphabetically. Use `data-alias` for school abbreviations. Link to an individual season with a fragment such as [`#year-2006`](https://howtowinccdc.com/nationals.html#year-2006).
 
 One of the best ways to learn and prepare for an event is to read up on all of its history. Even if you don't compete in a specific region, learning how they prepare or recommendations they make could add that extra edge.
 
