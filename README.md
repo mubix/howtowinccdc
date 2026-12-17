@@ -24,7 +24,7 @@ The presentation at [howtowinccdc.com](https://howtowinccdc.com/) is a single `i
 
 The title slide links to the timeline in [`history.html`](history.html), styled by [`history.css`](history.css). When adding an event, link the source alongside the claim. For PDFs, append `#page=N` to open the relevant page.
 
-Each national final has a `<details>` entry in [`nationals.html`](nationals.html). Put the winner in the summary and list the other teams alphabetically. Use `data-alias` for school abbreviations. Link to an individual season with a fragment such as [`#year-2006`](https://howtowinccdc.com/nationals.html#year-2006).
+Each national final has a `<details>` entry in [`nationals.html`](nationals.html). Put the winner in the summary and list the other teams alphabetically. Use `data-alias` for comma-separated school abbreviations. Link to an individual season with a fragment such as [`#year-2006`](https://howtowinccdc.com/nationals.html#year-2006).
 
 One of the best ways to learn and prepare for an event is to read up on all of its history. Even if you don't compete in a specific region, learning how they prepare or recommendations they make could add that extra edge.
 
